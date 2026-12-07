@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCare — Inicio de Sesión</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'verde-bosque': '#14532D',
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#12512C',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'surface': '#F6F8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F2',
+        'surface-container': '#E8ECEA',
+        'on-surface': '#161D17',
+        'on-surface-variant': '#586158',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[1024px] w-full flex flex-col items-center justify-center p-page-margin gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Tarjeta centrada de inicio de sesión -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <!-- Logo veterinario y encabezado -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm" aria-hidden="true">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cruz clínica con huella veterinaria integrada -->
+            <path d="M13 5C13 3.89543 13.8954 3 15 3H17C18.1046 3 19 3.89543 19 5V13H27C28.1046 13 29 13.8954 29 15V17C29 18.1046 28.1046 19 27 19H19V27C19 28.1046 18.1046 29 17 29H15C13.8954 29 13 28.1046 13 27V19H5C3.89543 19 3 18.1046 3 17V15C3 13.8954 3.89543 13 5 13H13V5Z" fill="currentColor" fill-opacity="0.22"></path>
+            <path d="M16 14.5C13.9 14.5 12.1 16.2 11.6 18.3C11.3 19.6 12.3 20.8 13.6 20.8H18.4C19.7 20.8 20.7 19.6 20.4 18.3C19.9 16.2 18.1 14.5 16 14.5Z" fill="currentColor"></path>
+            <circle cx="11.2" cy="12.2" r="1.7" fill="currentColor"></circle>
+            <circle cx="14.4" cy="10.4" r="1.7" fill="currentColor"></circle>
+            <circle cx="17.6" cy="10.4" r="1.7" fill="currentColor"></circle>
+            <circle cx="20.8" cy="12.2" r="1.7" fill="currentColor"></circle>
+          </svg>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">VetCare</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sistema de gestión veterinaria</p>
+        </div>
+      </header>
+
+      <!-- Espacio para mensaje de error de autenticación -->
+      <div id="auth-error-banner" role="alert" aria-live="polite" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="w-full flex items-start gap-gutter-sm px-gutter-md py-3 rounded bg-error-container border border-error/25 text-on-error-container">
+        <span class="material-symbols-outlined text-title-sm text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <span id="auth-error-text" data-design-text-token="body-sm" class="font-body text-body-sm flex-1 text-pretty">
+          Correo o contraseña incorrectos. Verifica tus credenciales e inténtalo de nuevo.
+        </span>
+      </div>
+
+      <!-- Formulario de acceso -->
+      <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+        <!-- Campo de correo electrónico -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Correo electrónico</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-sm pointer-events-none">mail</span>
+            <input id="email-input" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="nombre@clinica.com" class="w-full pl-10 pr-gutter-md py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors duration-state-change ease-state-change">
+          </div>
+        </label>
+
+        <!-- Campo de contraseña -->
+        <div class="flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="password-input" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">
+              Contraseña
+            </label>
+            <a href="#recuperar" data-design-text-token="label-sm" class="font-body text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:underline transition-colors duration-state-change ease-state-change">
+              ¿Olvidaste tu contraseña?
+            </a>
+          </div>
+          <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-sm pointer-events-none">lock</span>
+            <input id="password-input" name="password" type="password" autocomplete="current-password" required placeholder="Ingresa tu contraseña" class="w-full pl-10 pr-11 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors duration-state-change ease-state-change">
+            <button id="toggle-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostrar contraseña" aria-pressed="false" class="absolute right-1.5 inline-flex items-center justify-center p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-title-sm" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón Ingresar -->
+        <div class="pt-gutter-xs">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Ingresar</span>
+          </button>
+        </div>
+      </form>
+    </article>
+
+    <!-- Pie discreto -->
+    <footer class="text-center">
+      <p data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">
+        VetCare · Acceso exclusivo para personal clínico autorizado
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const errorBanner = document.getElementById('auth-error-banner');
+      const errorText = document.getElementById('auth-error-text');
+
+      if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+        togglePasswordBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          togglePasswordBtn.setAttribute('aria-pressed', String(isPassword));
+          togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+          togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      if (form && emailInput && passwordInput && errorBanner && errorText) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const email = emailInput.value.trim();
+          const password = passwordInput.value;
+
+          if (!email || !email.includes('@')) {
+            errorText.textContent = 'Ingresa un correo electrónico válido para continuar.';
+            errorBanner.classList.remove('hidden');
+            emailInput.focus();
+            return;
+          }
+
+          if (!password) {
+            errorText.textContent = 'Ingresa tu contraseña para acceder al sistema.';
+            errorBanner.classList.remove('hidden');
+            passwordInput.focus();
+            return;
+          }
+
+          errorText.textContent = 'Correo o contraseña incorrectos. Verifica tus credenciales e inténtalo de nuevo.';
+          errorBanner.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

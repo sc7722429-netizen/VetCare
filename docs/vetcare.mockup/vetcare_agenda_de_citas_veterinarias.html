@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCare — Agenda de Citas Veterinarias</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'verde-bosque': '#14532D',
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#12512C',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'surface': '#F6F8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F2',
+        'surface-container': '#E8ECEA',
+        'on-surface': '#161D17',
+        'on-surface-variant': '#586158',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex flex-col lg:pl-64" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fondo oscuro móvil para el menú lateral -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/30 lg:hidden" aria-hidden="true"></div>
+
+    <!-- Barra lateral izquierda fija -->
+    <aside id="sidebar" aria-label="Navegación principal" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Marca VetCare -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 5C13 3.89543 13.8954 3 15 3H17C18.1046 3 19 3.89543 19 5V13H27C28.1046 13 29 13.8954 29 15V17C29 18.1046 28.1046 19 27 19H19V27C19 28.1046 18.1046 29 17 29H15C13.8954 29 13 28.1046 13 27V19H5C3.89543 19 3 18.1046 3 17V15C3 13.8954 3.89543 13 5 13H13V5Z" fill="currentColor" fill-opacity="0.22"></path>
+                <path d="M16 14.5C13.9 14.5 12.1 16.2 11.6 18.3C11.3 19.6 12.3 20.8 13.6 20.8H18.4C19.7 20.8 20.7 19.6 20.4 18.3C19.9 16.2 18.1 14.5 16 14.5Z" fill="currentColor"></path>
+                <circle cx="11.2" cy="12.2" r="1.7" fill="currentColor"></circle>
+                <circle cx="14.4" cy="10.4" r="1.7" fill="currentColor"></circle>
+                <circle cx="17.6" cy="10.4" r="1.7" fill="currentColor"></circle>
+                <circle cx="20.8" cy="12.2" r="1.7" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-none">VetCare</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Clínica Veterinaria</span>
+            </div>
+          </div>
+
+          <button id="close-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar menú" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Enlaces de navegación -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Módulos del sistema">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Dashboard</span>
+          </a>
+
+          <a href="#propietarios" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Propietarios</span>
+          </a>
+
+          <a href="#mascotas" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pets</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Mascotas</span>
+          </a>
+
+          <a href="#citas" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Citas</span>
+          </a>
+
+          <a href="#consultas" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Consultas</span>
+          </a>
+
+          <a href="#vacunas" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">vaccines</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Vacunas</span>
+          </a>
+
+          <a href="#usuarios" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Usuarios</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Pie discreto de la barra lateral -->
+      <div class="p-gutter-lg border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Sistema operativo" class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Clínica Central · En línea</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Barra superior -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-md sm:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Agenda de Citas</h1>
+        </div>
+      </div>
+
+      <!-- Usuario actual y botón Cerrar sesión -->
+      <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+            <span data-design-text-token="label-md" class="font-body text-label-md">SM</span>
+          </div>
+          <div class="hidden sm:flex flex-col text-right sm:text-left">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Dra. Sofía Morales</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Administrador</span>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm text-on-surface-variant" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md whitespace-nowrap">Cerrar sesión</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área principal -->
+    <main class="flex-1 p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+      <!-- Encabezado de sección y acción principal -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Agenda de Citas Veterinarias
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Control cronológico de consultas programadas, confirmaciones y disponibilidad médica.
+          </p>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer self-start sm:self-auto shrink-0">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg whitespace-nowrap">+ Programar Cita</span>
+        </button>
+      </div>
+
+      <!-- Barra de filtros: Fecha, Veterinario, Estado -->
+      <section aria-label="Filtros de agenda" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Fecha</span>
+          <input id="date-filter" type="date" value="2026-12-07" class="w-full px-3 py-2.5 rounded bg-surface border border-outline-variant text-body-md text-on-surface tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Veterinario</span>
+          <select id="vet-filter" class="w-full px-3 py-2.5 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors duration-state-change ease-state-change">
+            <option value="todos">Todos los veterinarios</option>
+            <option value="Dr. Mateo Herrera">Dr. Mateo Herrera</option>
+            <option value="Dra. Camila Vega">Dra. Camila Vega</option>
+            <option value="Dra. Sofía Morales">Dra. Sofía Morales</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Estado</span>
+          <select id="status-filter" class="w-full px-3 py-2.5 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors duration-state-change ease-state-change">
+            <option value="todos">Todos los estados</option>
+            <option value="Programada">Programada</option>
+            <option value="Confirmada">Confirmada</option>
+            <option value="Atendida">Atendida</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Tabla de citas ordenada por hora -->
+      <section aria-label="Citas ordenadas por hora" class="flex flex-col gap-gutter-sm">
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+          <table class="w-full border-collapse text-left min-w-[1020px]">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Fecha y Hora</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Mascota</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Propietario</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Veterinario asignado</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Motivo</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Estado</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3.5 whitespace-nowrap text-right text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Acciones</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="appointments-table-body" class="divide-y divide-outline-variant">
+              <tr data-date="2026-12-07" data-vet="Dra. Camila Vega" data-status="Atendida" class="hover:bg-surface transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-md py-4 text-on-surface tabular-nums whitespace-nowrap">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">07/12/2026 · 08:30</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Simba (Canino)</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Fernando Salazar</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dra. Camila Vega</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Retiro de puntos</span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">Atendida</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Confirmar" aria-label="Confirmar cita de Simba" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Reprogramar" aria-label="Reprogramar cita de Simba" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Cancelar" aria-label="Cancelar cita de Simba" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-date="2026-12-07" data-vet="Dr. Mateo Herrera" data-status="Confirmada" class="hover:bg-surface transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-md py-4 text-on-surface tabular-nums whitespace-nowrap">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">07/12/2026 · 09:00</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Luna (Golden Retriever)</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Carlos Mendoza</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dr. Mateo Herrera</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Control postoperatorio</span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">Confirmada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Confirmar" aria-label="Confirmar cita de Luna" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Reprogramar" aria-label="Reprogramar cita de Luna" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Cancelar" aria-label="Cancelar cita de Luna" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-date="2026-12-07" data-vet="Dra. Camila Vega" data-status="Confirmada" class="hover:bg-surface transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-md py-4 text-on-surface tabular-nums whitespace-nowrap">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">07/12/2026 · 09:30</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Milo (Siamés)</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Valeria Ríos</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dra. Camila Vega</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Refuerzo triple felina</span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">Confirmada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Confirmar" aria-label="Confirmar cita de Milo" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Reprogramar" aria-label="Reprogramar cita de Milo" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Cancelar" aria-label="Cancelar cita de Milo" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-date="2026-12-07" data-vet="Dra. Sofía Morales" data-status="Programada" class="hover:bg-surface transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-md py-4 text-on-surface tabular-nums whitespace-nowrap">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">07/12/2026 · 10:15</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Nala (Mestizo)</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Lucía Paredes</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dra. Sofía Morales</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Vacuna antirrábica anual</span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">Programada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Confirmar" aria-label="Confirmar cita de Nala" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Reprogramar" aria-label="Reprogramar cita de Nala" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Cancelar" aria-label="Cancelar cita de Nala" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-date="2026-12-07" data-vet="Dr. Mateo Herrera" data-status="Cancelada" class="hover:bg-surface transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-md py-4 text-on-surface tabular-nums whitespace-nowrap">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">07/12/2026 · 11:00</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Rocky (Bulldog Francés)</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Diego Castillo</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dr. Mateo Herrera</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Limpieza dental programada</span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <span data-component-id="badge-status-error" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">Cancelada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Confirmar" aria-label="Confirmar cita de Rocky" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Reprogramar" aria-label="Reprogramar cita de Rocky" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Cancelar" aria-label="Cancelar cita de Rocky" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-date="2026-12-07" data-vet="Dra. Sofía Morales" data-status="Programada" class="hover:bg-surface transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-md py-4 text-on-surface tabular-nums whitespace-nowrap">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">07/12/2026 · 12:30</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Kira (Persa)</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Elena Fuentes</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dra. Sofía Morales</span>
+                </td>
+                <td class="px-gutter-md py-4 text-on-surface-variant">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Consulta general y peso</span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">Programada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-4">
+                  <div class="flex items-center justify-end gap-gutter-xs">
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Confirmar" aria-label="Confirmar cita de Kira" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Reprogramar" aria-label="Reprogramar cita de Kira" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                    </button>
+                    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Cancelar" aria-label="Cancelar cita de Kira" class="inline-flex items-center justify-center p-gutter-sm rounded-sm text-on-surface-variant hover:text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error transition-colors duration-state-change ease-state-change cursor-pointer">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cancel</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+          Mostrando 6 de 6 citas
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const dateFilter = document.getElementById('date-filter');
+      const vetFilter = document.getElementById('vet-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const tableBody = document.getElementById('appointments-table-body');
+      const resultsCount = document.getElementById('results-count');
+
+      function applyFilters() {
+        if (!tableBody) return;
+        const dateVal = dateFilter ? dateFilter.value : '';
+        const vetVal = vetFilter ? vetFilter.value : 'todos';
+        const statusVal = statusFilter ? statusFilter.value : 'todos';
+
+        const rows = Array.from(tableBody.querySelectorAll('tr'));
+        let visible = 0;
+
+        rows.forEach(function (row) {
+          const rowDate = row.getAttribute('data-date') || '';
+          const rowVet = row.getAttribute('data-vet') || '';
+          const rowStatus = row.getAttribute('data-status') || '';
+
+          const matchesDate = !dateVal || rowDate === dateVal;
+          const matchesVet = vetVal === 'todos' || rowVet === vetVal;
+          const matchesStatus = statusVal === 'todos' || rowStatus === statusVal;
+
+          if (matchesDate && matchesVet && matchesStatus) {
+            row.classList.remove('hidden');
+            visible += 1;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = 'Mostrando ' + visible + ' de ' + rows.length + ' citas';
+        }
+      }
+
+      if (dateFilter) dateFilter.addEventListener('change', applyFilters);
+      if (vetFilter) vetFilter.addEventListener('change', applyFilters);
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+    })();
+  </script>
+
+
+</body></html>
